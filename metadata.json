@@ -1,0 +1,6 @@
+{
+  "name": "ئۇيغۇر سىلايد لايىھەلەش مەركىزى",
+  "description": "ئۇيغۇرچە RTL زامانىۋى ئىنتېراكتېپ سىلايد لايىھەلەش سىستېمىسى ۋە Chrome Extension Manifest V3 يەرلىك باشقۇرۇش مەركىزى.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

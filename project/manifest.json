@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "ئۇيغۇر سىلايد لايىھەلەش مەركىزى",
+  "short_name": "ئۇيغۇر سىلايد",
+  "version": "1.0.0",
+  "description": "ئۇيغۇرچە RTL زامانىۋى ئىنتېراكتېپ سىلايد لايىھەلەش سىستېمىسى، PRD/SPEC باشقۇرۇش ۋە يەرلىك مەخپىي ساقلاش مەركىزى.",
+  "action": {
+    "default_title": "ئۇيغۇر سىلايد لايىھەلەش مەركىزى",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self';"
+  }
+}

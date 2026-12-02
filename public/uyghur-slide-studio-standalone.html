@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ug" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ئۇيغۇر سىلايد لايىھەلەش مەركىزى — مۇستەقىل HTML بېتى</title>
+  <style>
+    :root {
+      --bg: #FCFAF4;
+      --surface: #F5F0E5;
+      --elevated: #FFFFFF;
+      --header-bg: rgba(252, 250, 244, 0.94);
+      --aside-bg: rgba(245, 240, 229, 0.55);
+      --text: #17221A;
+      --muted: #4C5D52;
+      --primary: #10251B;
+      --accent: #F07820;
+      --accent-hover: #D66311;
+      --sage: #54734E;
+      --border: rgba(16, 37, 27, 0.14);
+      --danger: #D94C45;
+      --success: #39845B;
+    }
+    [data-theme="dark"] {
+      --bg: #09150F;
+      --surface: #10251B;
+      --elevated: #153023;
+      --header-bg: rgba(9, 21, 15, 0.94);
+      --aside-bg: rgba(16, 37, 27, 0.55);
+      --text: #F5F2E9;
+      --muted: #B6C2B9;
+      --border: rgba(245, 240, 229, 0.16);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; direction: rtl; text-align: right;
+      background: var(--bg); color: var(--text);
+      font-family: 'UKIJ Tuz', 'ALKATIP Basma', 'Uyghur Pashto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      font-size: 14px; line-height: 1.65;
+      transition: background-color 250ms ease, color 250ms ease;
+    }
+    p.prose { text-align: justify; text-justify: inter-word; text-indent: 1.75em; margin: 0; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+    header {
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 14px 22px; border-bottom: 1px solid var(--border);
+      background: var(--header-bg); backdrop-filter: blur(10px);
+    }
+    .brand { font-size: 17px; font-weight: 700; white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--elevated); color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 10px;
+      cursor: pointer; white-space: nowrap; transition: background-color 180ms ease, border-color 180ms ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--sage); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-danger { background: rgba(217,76,69,0.1); border-color: rgba(217,76,69,0.3); color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { background: var(--danger); color: #FFFFFF; }
+    .layout {
+      max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 270px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+    aside {
+      border-inline-end: 1px solid var(--border); padding: 16px; background: var(--aside-bg);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .slide-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: calc(100vh - 180px); }
+    .slide-card {
+      width: 100%; text-align: right; appearance: none; border: 1px solid var(--border); background: var(--elevated);
+      color: var(--text); border-radius: 13px; padding: 10px 12px; cursor: pointer; font-family: inherit;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .slide-card.active { border-color: var(--accent); }
+    .thumb { width: 52px; height: 34px; border-radius: 7px; border: 1px solid rgba(128,128,128,0.25); flex-shrink: 0; padding: 5px; display: flex; flex-direction: column; justify-content: space-between; }
+    .thumb-bar { width: 16px; height: 2px; background: var(--accent); border-radius: 2px; }
+    .thumb-line { height: 3px; width: 32px; background: currentColor; opacity: 0.7; border-radius: 2px; }
+    main { padding: 22px 26px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .stage {
+      position: relative; aspect-ratio: 16 / 9; min-height: 300px; border-radius: 20px; overflow: hidden;
+      padding: 32px 38px; display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--border); box-shadow: 0 18px 46px rgba(16,37,27,0.14);
+    }
+    .stage[data-surface="forest"] { background: #10251B; color: #F5F2E9; }
+    .stage[data-surface="cream"] { background: #F5F0E5; color: #17221A; }
+    .stage[data-surface="sage"] { background: #54734E; color: #FCFAF4; }
+    .stage[data-surface="dark"] { background: #09150F; color: #F5F2E9; }
+    .stage-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .stage-scrim { position: absolute; inset: 0; background: linear-gradient(to left, rgba(9,21,15,0.9), rgba(9,21,15,0.52)); pointer-events: none; }
+    .stage-layer { position: relative; z-index: 2; }
+    .stage-top, .stage-foot { display: flex; justify-content: space-between; font-size: 12px; opacity: 0.76; }
+    .stage-foot { border-top: 1px solid rgba(128,128,128,0.28); padding-top: 10px; }
+    .stage-body { margin: auto 0; display: grid; gap: 22px; align-items: center; }
+    .stage-body.with-side { grid-template-columns: 1.25fr 1fr; }
+    .accent-bar { width: 50px; height: 3px; background: #F07820; border-radius: 99px; margin-bottom: 12px; }
+    .stage h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 34px); line-height: 1.35; }
+    .stage .sub { font-size: 15px; opacity: 0.84; margin-bottom: 12px; }
+    .stage ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+    .stage li { display: flex; gap: 8px; }
+    .stage li .idx { color: #F07820; font-weight: 700; direction: ltr; }
+    .stage-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); }
+    .stage-banner { width: 100%; height: 118px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+    @keyframes animReveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes animRtl { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes animZoom { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes animFade { from { opacity: 0; } to { opacity: 1; } }
+    .anim-editorial-reveal { animation: animReveal 450ms cubic-bezier(0.16,1,0.3,1) both; }
+    .anim-slide-rtl { animation: animRtl 420ms cubic-bezier(0.16,1,0.3,1) both; }
+    .anim-scale-zoom { animation: animZoom 420ms cubic-bezier(0.16,1,0.3,1) both; }
+    .anim-fade { animation: animFade 380ms ease both; }
+    .editor {
+      background: var(--elevated); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field-full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    input, select, textarea {
+      width: 100%; font-family: inherit; font-size: 13px; color: var(--text); background: var(--bg);
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px;
+    }
+    textarea { resize: vertical; line-height: 1.65; }
+    .toast {
+      position: fixed; bottom: 18px; inset-inline-start: 20px; padding: 10px 16px; border-radius: 12px;
+      background: var(--success); color: #FFFFFF; font-size: 13px; font-weight: 600; opacity: 0;
+      pointer-events: none; transition: opacity 200ms ease; z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    .present-overlay {
+      position: fixed; inset: 0; z-index: 60; background: rgba(9,21,15,0.96); display: none;
+      flex-direction: column; align-items: center; justify-content: center; padding: 24px; gap: 18px;
+    }
+    .present-overlay.open { display: flex; }
+    .present-box { width: 100%; max-width: 1060px; }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { border-inline-end: none; border-bottom: 1px solid var(--border); }
+      .editor, .stage-body.with-side { grid-template-columns: 1fr; }
+    }
+    @media print {
+      header, aside, .editor, .toolbar-row, .toast, .present-overlay { display: none !important; }
+      .layout { display: block; }
+      main { padding: 0; }
+      .stage { min-height: 100vh; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ئۇيغۇر سىلايد لايىھەلەش مەركىزى</div>
+    <div class="header-actions">
+      <button id="btn-import-doc" class="btn" type="button">ھۆججەتتىن ياساش (MD/TXT)</button>
+      <input id="input-doc" type="file" accept=".md,.markdown,.txt" hidden />
+      <button id="btn-present" class="btn" type="button">تونۇشتۇرۇش</button>
+      <button id="btn-export-html" class="btn" type="button">ھەرىكەتچان HTML چىقىرىش</button>
+      <button id="btn-print" class="btn" type="button">PDF بېسىش</button>
+      <button id="btn-theme" class="btn" type="button">قاراڭغۇ / يورۇق</button>
+      <button id="btn-add" class="btn btn-primary" type="button">+ يېڭى سىلايد</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+        <span>سىلايد تىزىملىكى</span>
+        <span id="count" class="ltr">0</span>
+      </div>
+      <div id="slide-list" class="slide-list"></div>
+    </aside>
+
+    <main>
+      <div class="toolbar-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btn-up" class="btn" type="button">↑ ئۈستىگە</button>
+          <button id="btn-down" class="btn" type="button">↓ ئاستىغا</button>
+          <button id="btn-dup" class="btn" type="button">كۆپەيتىش</button>
+          <button id="btn-replay" class="btn" type="button">ھەرىكەتنى قويۇش</button>
+          <button id="btn-del" class="btn btn-danger" type="button">ئۆچۈرۈش</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="btn-img-upload" class="btn" type="button">رەسىم قىستۇرۇش</button>
+          <button id="btn-img-clear" class="btn btn-danger" type="button" hidden>رەسىمنى ئۆچۈرۈش</button>
+          <input id="input-img" type="file" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <div id="stage" class="stage" data-surface="forest"></div>
+
+      <form id="editor" class="editor" autocomplete="off">
+        <div class="field">
+          <label for="f-title">سىلايد ماۋزۇسى</label>
+          <input id="f-title" type="text" maxlength="140" />
+        </div>
+        <div class="field">
+          <label for="f-sub">قوشۇمچە ماۋزۇ</label>
+          <input id="f-sub" type="text" maxlength="160" />
+        </div>
+        <div class="field">
+          <label for="f-surface">سىلايد يۈز رەڭگى</label>
+          <select id="f-surface">
+            <option value="forest">ئورمان يېشىلى (#10251B)</option>
+            <option value="cream">قايماق رەڭ (#F5F0E5)</option>
+            <option value="sage">تەبىئىي يېشىل (#54734E)</option>
+            <option value="dark">چوڭقۇر يېشىل (#09150F)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-anim">ھەرىكەت ئۇسلۇبى</label>
+          <select id="f-anim">
+            <option value="editorial-reveal">نەشرىيات ئېچىلىشى</option>
+            <option value="slide-rtl">ئوڭدىن سولغا سىيرىلىش</option>
+            <option value="scale-zoom">يۇمشاق چوڭىيىش</option>
+            <option value="fade">سىلىق پەيدا بولۇش</option>
+            <option value="none">ھەرىكەتسىز</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-img-place">رەسىم ئورنى</label>
+          <select id="f-img-place">
+            <option value="side">يان تەرەپ رامكىسى</option>
+            <option value="banner">ئۈستى لېنتا</option>
+            <option value="background">تولۇق ئارقا كۆرۈنۈش</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-img-cap">رەسىم ئىزاھاتى</label>
+          <input id="f-img-cap" type="text" maxlength="120" placeholder="رەسىم چۈشەندۈرۈشى..." />
+        </div>
+        <div class="field field-full">
+          <label for="f-body">ئاساسىي مەزمۇن</label>
+          <textarea id="f-body" rows="3" maxlength="1200"></textarea>
+        </div>
+        <div class="field field-full">
+          <label for="f-bullets">مۇھىم نۇقتىلار (ھەر قۇردا بىر نۇقتا)</label>
+          <textarea id="f-bullets" rows="3" maxlength="800"></textarea>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <div id="present-overlay" class="present-overlay">
+    <div class="present-box" id="present-stage"></div>
+    <div style="display:flex;gap:10px;">
+      <button id="p-prev" class="btn" type="button">ئالدىنقى</button>
+      <button id="p-next" class="btn btn-primary" type="button">كېيىنكى</button>
+      <button id="p-close" class="btn" type="button">تاقاش (Esc)</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      var KEY = 'uyghur_standalone_studio_v2';
+      var SURFACES = { forest: ['#10251B', '#F5F2E9'], cream: ['#F5F0E5', '#17221A'], sage: ['#54734E', '#FCFAF4'], dark: ['#09150F', '#F5F2E9'] };
+      var INITIAL_SLIDES = [{"id":"slide-1","title":"ئۇيغۇرچە زامانىۋى ئىنتېراكتېپ سىلايد سىستېمىسى","subtitle":"ئوڭدىن سولغا (RTL) ھەرىكەتچان تونۇشتۇرۇش ۋە ھۆججەتتىن ئاپتوماتىك سىلايد ياساش مەركىزى","surface":"forest","animation":"editorial-reveal","imageDataUrl":"","imagePlacement":"side","imageCaption":"","body":"بۇ سىستېما ئۇيغۇرچە يېزىق قۇرۇلمىسى، PDF/DOCX/MD ھۆججەتلىرىدىن ئاپتوماتىك سىلايد ھاسىل قىلىش، رەسىم قىستۇرۇش ۋە PPTX/PDF/HTML چىقىرىش ئىقتىدارلىرىنى بىرلەشتۈرگەن يەرلىك باشقۇرۇش مۇھىتىدۇر.","bullets":["PDF، DOCX/DOC ۋە Markdown دىن ئاپتوماتىك سىلايد ياساش","PPTX، PDF ۋە ھەرىكەتچان HTML تونۇشتۇرۇش چىقىرىش","يەرلىك رەسىم قىستۇرۇش ۋە سىلىق كۆرۈنۈش ھەرىكەتلىرى"]},{"id":"slide-2","title":"ھۆججەتتىن سىلايدقا: تېز ۋە بىخەتەر خىزمەت ئېقىمى","subtitle":"ئەڭ ئاز ئىجازەت ۋە 100% يەرلىك تەھلىل (Local-First)","surface":"cream","animation":"slide-rtl","imageDataUrl":"","imagePlacement":"side","imageCaption":"","body":"تەتقىقات ماقالىسى، دەرسلىك پىلانى ياكى دوكلات ھۆججىتىنى يۈكلىگەن ھامان، سىستېما ماۋزۇ ۋە مۇھىم نۇقتىلارنى ئاپتوماتىك ئايرىپ كەسپىي سىلايد قۇرۇلمىسىغا كەلتۈرىدۇ.","bullets":["PDF، Word (DOCX/DOC)، Markdown ۋە TXT قوللىنىدۇ","بارلىق تەھلىل توركۆرگۈچ ئىچىدە يەرلىك ئىجرا بولىدۇ","تەييار سىلايدنى بىر چېكىش بىلەن PPTX ياكى PDF قىلىپ ساقلاش"]},{"id":"slide-3","title":"شەرقىي تۈركىستان مەدەنىيەت ۋە ئىلمىي دوكلات ئۈلگىسى","subtitle":"ئۇيغۇرچە يېزىقچىلىق ۋە نەشرىيات ئۇسلۇبىدىكى قېلىپ","surface":"sage","animation":"scale-zoom","imageDataUrl":"","imagePlacement":"side","imageCaption":"","body":"ئىلمىي تەتقىقات نەتىجىلىرى، تارىخىي مەنبەلەر ۋە مائارىپ دەرسلىكلىرىنى ئۇيغۇر تىلىنىڭ ئىملا ۋە بەت تىزىش ئەنئەنىسىگە لايىق شەكىلدە رەتلەش ئۈچۈن مەخسۇس لايىھەلەنگەن. ھەر بىر ئابزاس ئىككى تەرەپكە تەڭلىنىپ، ئوقۇش راھەتلىكىنى ئاشۇرىدۇ.","bullets":["UKIJ Tuz ۋە ALKATIP Basma فونت تەرتىپى","رەسىم بىلەن يېزىقنىڭ تەڭپۇڭ كۆرۈنۈشى"]},{"id":"slide-4","title":"نەپىسلىك — زىيادە بېزەكتە ئەمەس، بەلكى ئېنىق قۇرۇلمىدا","subtitle":"لايىھە پەلسەپىسى ۋە نەقىل قېلىپى","surface":"dark","animation":"fade","imageDataUrl":"","imagePlacement":"side","imageCaption":"","body":"ياخشى لايىھەلەنگەن سىلايد ئاڭلىغۇچىنىڭ دىققىتىنى بۇزمايدۇ؛ ئەكسىچە پىكىرنىڭ مەنتىقىسى، يېزىقنىڭ گۈزەللىكى ۋە ئۇچۇرنىڭ دەرىجىسىنى تەبىئىي روشەنلەشتۈرىدۇ.","bullets":[]}];
+      var state = loadState();
+      var presentIdx = 0;
+
+      function setChildren(node, child) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+        if (child) node.appendChild(child);
+      }
+
+      function defaultState() {
+        var list = Array.isArray(INITIAL_SLIDES) && INITIAL_SLIDES.length ? INITIAL_SLIDES : [{
+          id: 's-1', title: 'ئۇيغۇرچە زامانىۋى سىلايد لايىھەلەش مەركىزى', subtitle: 'مۇستەقىل HTML نۇسخىسى',
+          surface: 'forest', animation: 'editorial-reveal', imageDataUrl: '', imagePlacement: 'side', imageCaption: '',
+          body: 'بۇ مۇستەقىل HTML ھۆججىتى تور سىرتىدا تولۇق ئىشلەيدۇ.', bullets: []
+        }];
+        return { theme: 'light', activeId: list[0].id, slides: list };
+      }
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(KEY);
+          if (!raw) return defaultState();
+          var parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.slides) || !parsed.slides.length) return defaultState();
+          return parsed;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function save() {
+        try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+      }
+
+      function activeSlide() {
+        for (var i = 0; i < state.slides.length; i++) {
+          if (state.slides[i].id === state.activeId) return state.slides[i];
+        }
+        return state.slides[0] || null;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function buildStageElement(slide, idx, target) {
+        target.setAttribute('data-surface', slide.surface || 'forest');
+        var frag = document.createDocumentFragment();
+        var hasImg = Boolean(slide.imageDataUrl);
+        var place = slide.imagePlacement || 'side';
+
+        if (hasImg && place === 'background') {
+          var bg = document.createElement('img');
+          bg.className = 'stage-bg-img';
+          bg.src = slide.imageDataUrl;
+          bg.alt = slide.imageCaption || slide.title;
+          var scrim = document.createElement('div');
+          scrim.className = 'stage-scrim';
+          frag.appendChild(bg);
+          frag.appendChild(scrim);
+          target.style.color = '#F5F2E9';
+        } else {
+          target.style.color = '';
+        }
+
+        var top = document.createElement('div');
+        top.className = 'stage-layer stage-top';
+        var t1 = document.createElement('span');
+        t1.textContent = 'سىلايد ' + (idx + 1) + ' / ' + state.slides.length;
+        var t2 = document.createElement('span');
+        t2.textContent = 'ئۇيغۇر سىلايد مەركىزى';
+        top.appendChild(t1);
+        top.appendChild(t2);
+        frag.appendChild(top);
+
+        var animWrap = document.createElement('div');
+        animWrap.className = 'stage-layer anim-' + (slide.animation || 'editorial-reveal');
+
+        if (hasImg && place === 'banner') {
+          var banner = document.createElement('img');
+          banner.className = 'stage-banner';
+          banner.src = slide.imageDataUrl;
+          banner.alt = slide.imageCaption || slide.title;
+          animWrap.appendChild(banner);
+        }
+
+        var bodyGrid = document.createElement('div');
+        bodyGrid.className = 'stage-body' + (hasImg && place === 'side' ? ' with-side' : '');
+
+        var textCol = document.createElement('div');
+        var bar = document.createElement('div');
+        bar.className = 'accent-bar';
+        textCol.appendChild(bar);
+        var h1 = document.createElement('h1');
+        h1.textContent = slide.title || 'ماۋزۇسىز سىلايد';
+        textCol.appendChild(h1);
+        if (slide.subtitle) {
+          var sub = document.createElement('div');
+          sub.className = 'sub';
+          sub.textContent = slide.subtitle;
+          textCol.appendChild(sub);
+        }
+        if (slide.body) {
+          var p = document.createElement('p');
+          p.className = 'prose';
+          p.textContent = slide.body;
+          textCol.appendChild(p);
+        }
+        if (slide.bullets && slide.bullets.length) {
+          var ul = document.createElement('ul');
+          slide.bullets.forEach(function (b, i) {
+            var li = document.createElement('li');
+            var num = document.createElement('span');
+            num.className = 'idx';
+            num.textContent = String(i + 1).padStart(2, '0') + '.';
+            var txt = document.createElement('span');
+            txt.textContent = b;
+            li.appendChild(num);
+            li.appendChild(txt);
+            ul.appendChild(li);
+          });
+          textCol.appendChild(ul);
+        }
+        bodyGrid.appendChild(textCol);
+
+        if (hasImg && place === 'side') {
+          var fig = document.createElement('figure');
+          fig.style.margin = '0';
+          var img = document.createElement('img');
+          img.className = 'stage-img';
+          img.src = slide.imageDataUrl;
+          img.alt = slide.imageCaption || slide.title;
+          fig.appendChild(img);
+          if (slide.imageCaption) {
+            var cap = document.createElement('figcaption');
+            cap.style.fontSize = '12px';
+            cap.style.opacity = '0.78';
+            cap.style.textAlign = 'center';
+            cap.style.marginTop = '6px';
+            cap.textContent = slide.imageCaption;
+            fig.appendChild(cap);
+          }
+          bodyGrid.appendChild(fig);
+        }
+
+        animWrap.appendChild(bodyGrid);
+        frag.appendChild(animWrap);
+
+        var foot = document.createElement('div');
+        foot.className = 'stage-layer stage-foot';
+        foot.textContent = 'يەرلىك مەخپىي ساقلاش · RTL';
+        frag.appendChild(foot);
+
+        setChildren(target, frag);
+      }
+
+      function render() {
+        document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+        document.getElementById('count').textContent = String(state.slides.length);
+        var list = document.getElementById('slide-list');
+        var frag = document.createDocumentFragment();
+        state.slides.forEach(function (s, i) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slide-card' + (s.id === state.activeId ? ' active' : '');
+          var colors = SURFACES[s.surface] || SURFACES.forest;
+          var th = document.createElement('div');
+          th.className = 'thumb';
+          th.style.background = colors[0];
+          th.style.color = colors[1];
+          var b = document.createElement('div'); b.className = 'thumb-bar';
+          var l = document.createElement('div'); l.className = 'thumb-line';
+          th.appendChild(b); th.appendChild(l);
+          var info = document.createElement('div');
+          info.style.minWidth = '0';
+          info.style.flex = '1';
+          var nm = document.createElement('div');
+          nm.style.fontWeight = '700';
+          nm.style.whiteSpace = 'nowrap';
+          nm.style.overflow = 'hidden';
+          nm.style.textOverflow = 'ellipsis';
+          nm.textContent = (i + 1) + '. ' + (s.title || 'ماۋزۇسىز');
+          info.appendChild(nm);
+          btn.appendChild(th);
+          btn.appendChild(info);
+          btn.addEventListener('click', function () { state.activeId = s.id; save(); render(); });
+          frag.appendChild(btn);
+        });
+        setChildren(list, frag);
+
+        var cur = activeSlide();
+        var idx = cur ? state.slides.indexOf(cur) : -1;
+        var stage = document.getElementById('stage');
+        if (cur) {
+          buildStageElement(cur, idx, stage);
+          document.getElementById('f-title').value = cur.title || '';
+          document.getElementById('f-sub').value = cur.subtitle || '';
+          document.getElementById('f-surface').value = cur.surface || 'forest';
+          document.getElementById('f-anim').value = cur.animation || 'editorial-reveal';
+          document.getElementById('f-img-place').value = cur.imagePlacement || 'side';
+          document.getElementById('f-img-cap').value = cur.imageCaption || '';
+          document.getElementById('f-body').value = cur.body || '';
+          document.getElementById('f-bullets').value = (cur.bullets || []).join('\n');
+          document.getElementById('btn-img-clear').hidden = !cur.imageDataUrl;
+        } else {
+          stage.textContent = 'يېڭى سىلايد قوشۇڭ.';
+        }
+      }
+
+      document.getElementById('editor').addEventListener('input', function () {
+        var cur = activeSlide();
+        if (!cur) return;
+        cur.title = document.getElementById('f-title').value;
+        cur.subtitle = document.getElementById('f-sub').value;
+        cur.surface = document.getElementById('f-surface').value;
+        cur.animation = document.getElementById('f-anim').value;
+        cur.imagePlacement = document.getElementById('f-img-place').value;
+        cur.imageCaption = document.getElementById('f-img-cap').value;
+        cur.body = document.getElementById('f-body').value;
+        cur.bullets = document.getElementById('f-bullets').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+        save();
+        render();
+      });
+
+      document.getElementById('btn-add').addEventListener('click', function () {
+        var ns = { id: 's-' + Date.now(), title: 'يېڭى سىلايد ' + (state.slides.length + 1), subtitle: '', surface: 'forest', animation: 'editorial-reveal', imageDataUrl: '', imagePlacement: 'side', imageCaption: '', body: '', bullets: [] };
+        state.slides.push(ns);
+        state.activeId = ns.id;
+        save(); render(); toast('يېڭى سىلايد قوشۇلدى');
+      });
+
+      document.getElementById('btn-dup').addEventListener('click', function () {
+        var cur = activeSlide(); if (!cur) return;
+        var cp = JSON.parse(JSON.stringify(cur));
+        cp.id = 's-' + Date.now(); cp.title += ' (نۇسخا)';
+        state.slides.splice(state.slides.indexOf(cur) + 1, 0, cp);
+        state.activeId = cp.id;
+        save(); render(); toast('سىلايد كۆپەيتىلدى');
+      });
+
+      document.getElementById('btn-up').addEventListener('click', function () {
+        var cur = activeSlide(); var i = state.slides.indexOf(cur);
+        if (i <= 0) return;
+        state.slides.splice(i - 1, 0, state.slides.splice(i, 1)[0]);
+        save(); render();
+      });
+
+      document.getElementById('btn-down').addEventListener('click', function () {
+        var cur = activeSlide(); var i = state.slides.indexOf(cur);
+        if (i < 0 || i >= state.slides.length - 1) return;
+        state.slides.splice(i + 1, 0, state.slides.splice(i, 1)[0]);
+        save(); render();
+      });
+
+      document.getElementById('btn-del').addEventListener('click', function () {
+        var cur = activeSlide(); if (!cur) return;
+        var i = state.slides.indexOf(cur);
+        state.slides.splice(i, 1);
+        state.activeId = state.slides[Math.max(0, i - 1)] ? state.slides[Math.max(0, i - 1)].id : null;
+        save(); render(); toast('سىلايد ئۆچۈرۈلدى');
+      });
+
+      document.getElementById('btn-replay').addEventListener('click', function () { render(); });
+      document.getElementById('btn-theme').addEventListener('click', function () {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        save(); render();
+      });
+      document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
+
+      document.getElementById('btn-img-upload').addEventListener('click', function () {
+        document.getElementById('input-img').click();
+      });
+      document.getElementById('input-img').addEventListener('change', function (e) {
+        var file = e.target.files[0]; var cur = activeSlide();
+        if (!file || !cur) return;
+        var r = new FileReader();
+        r.onload = function () { cur.imageDataUrl = String(r.result || ''); save(); render(); toast('رەسىم قىستۇرۇلدى'); };
+        r.readAsDataURL(file);
+        e.target.value = '';
+      });
+      document.getElementById('btn-img-clear').addEventListener('click', function () {
+        var cur = activeSlide(); if (!cur) return;
+        cur.imageDataUrl = ''; save(); render(); toast('رەسىم ئۆچۈرۈلدى');
+      });
+
+      document.getElementById('btn-import-doc').addEventListener('click', function () {
+        document.getElementById('input-doc').click();
+      });
+      document.getElementById('input-doc').addEventListener('change', function (e) {
+        var file = e.target.files[0]; if (!file) return;
+        file.text().then(function (txt) {
+          var parts = txt.split(/\n(?=#{1,2}\s)|^\s*---\s*$/m).map(function (p) { return p.trim(); }).filter(Boolean);
+          var surfaces = ['forest', 'cream', 'sage', 'dark'];
+          var created = parts.slice(0, 30).map(function (part, idx) {
+            var lines = part.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+            var title = (lines[0] || file.name).replace(/^#+\s*/, '').slice(0, 120);
+            var bullets = lines.slice(1).filter(function (l) { return /^[-*•]\s+/.test(l); }).map(function (l) { return l.replace(/^[-*•]\s+/, ''); });
+            var body = lines.slice(1).filter(function (l) { return !/^[-*•]\s+/.test(l); }).join(' ').slice(0, 1000);
+            return { id: 's-' + Date.now() + '-' + idx, title: title, subtitle: '', surface: surfaces[idx % 4], animation: 'editorial-reveal', imageDataUrl: '', imagePlacement: 'side', imageCaption: '', body: body, bullets: bullets };
+          });
+          if (created.length) {
+            state.slides = created;
+            state.activeId = created[0].id;
+            save(); render(); toast(created.length + ' سىلايد ئاپتوماتىك ياسالدى');
+          }
+        });
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-export-html').addEventListener('click', function () {
+        var sections = state.slides.map(function (s, i) {
+          var c = SURFACES[s.surface] || SURFACES.forest;
+          return '<section style="min-height:100vh;padding:56px 32px;display:flex;align-items:center;justify-content:center;background:' + c[0] + ';color:' + c[1] + ';page-break-after:always;"><div style="max-width:960px;width:100%;"><div style="font-size:13px;opacity:.7;margin-bottom:12px;">' + (i + 1) + ' / ' + state.slides.length + '</div><h1 style="font-size:36px;margin:0 0 12px;">' + escapeHtml(s.title) + '</h1>' + (s.subtitle ? '<div style="font-size:18px;opacity:.85;margin-bottom:16px;">' + escapeHtml(s.subtitle) + '</div>' : '') + (s.imageDataUrl ? '<img src="' + s.imageDataUrl + '" style="max-width:100%;max-height:320px;border-radius:14px;margin:12px 0;" />' : '') + (s.body ? '<p style="font-size:18px;line-height:1.85;text-align:justify;text-indent:1.75em;">' + escapeHtml(s.body) + '</p>' : '') + (s.bullets.length ? '<ul style="font-size:17px;line-height:1.8;">' + s.bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') + '</ul>' : '') + '</div></section>';
+        }).join('');
+        var doc = '<!doctype html><html lang="ug" dir="rtl"><head><meta charset="UTF-8"/><title>ئۇيغۇر سىلايد</title><style>*{box-sizing:border-box}body{margin:0;direction:rtl;font-family:\'UKIJ Tuz\',\'ALKATIP Basma\',Tahoma,sans-serif;}</style></head><body>' + sections + '</body></html>';
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([doc], { type: 'text/html;charset=utf-8' }));
+        a.download = 'uyghur-slides-deck.html';
+        a.click();
+        toast('HTML تونۇشتۇرۇش ھۆججىتى چۈشۈرۈلدى');
+      });
+
+      function renderPresent() {
+        var box = document.getElementById('present-stage');
+        var el = document.createElement('div');
+        el.className = 'stage';
+        if (state.slides[presentIdx]) buildStageElement(state.slides[presentIdx], presentIdx, el);
+        setChildren(box, el);
+      }
+
+      document.getElementById('btn-present').addEventListener('click', function () {
+        if (!state.slides.length) return;
+        presentIdx = Math.max(0, state.slides.indexOf(activeSlide()));
+        document.getElementById('present-overlay').classList.add('open');
+        renderPresent();
+      });
+      document.getElementById('p-prev').addEventListener('click', function () { if (presentIdx > 0) { presentIdx--; renderPresent(); } });
+      document.getElementById('p-next').addEventListener('click', function () { if (presentIdx < state.slides.length - 1) { presentIdx++; renderPresent(); } });
+      document.getElementById('p-close').addEventListener('click', function () { document.getElementById('present-overlay').classList.remove('open'); });
+      document.addEventListener('keydown', function (e) {
+        if (!document.getElementById('present-overlay').classList.contains('open')) return;
+        if (e.key === 'Escape') document.getElementById('present-overlay').classList.remove('open');
+        if (e.key === 'ArrowLeft' && presentIdx < state.slides.length - 1) { presentIdx++; renderPresent(); }
+        if (e.key === 'ArrowRight' && presentIdx > 0) { presentIdx--; renderPresent(); }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="ug" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ئۇيغۇر سىلايد لايىھەلەش مەركىزى</title>
+  <style>
+    :root {
+      --color-primary: #10251B;
+      --color-secondary-surface: #F5F0E5;
+      --color-accent: #F07820;
+      --color-accent-hover: #D66311;
+      --color-sage: #54734E;
+      --color-bg: #FCFAF4;
+      --color-surface: #F5F0E5;
+      --color-surface-elevated: #FFFFFF;
+      --color-surface-glass: rgba(252, 250, 244, 0.88);
+      --color-text: #17221A;
+      --color-text-muted: #4C5D52;
+      --color-border: rgba(16, 37, 27, 0.13);
+      --color-border-strong: rgba(16, 37, 27, 0.24);
+      --color-error: #D94C45;
+      --color-error-bg: rgba(217, 76, 69, 0.1);
+      --color-success: #39845B;
+      --color-success-bg: rgba(57, 132, 91, 0.12);
+      --shadow-sm: 0 2px 8px rgba(16, 37, 27, 0.06);
+      --shadow-md: 0 10px 28px rgba(16, 37, 27, 0.09);
+      --radius-lg: 20px;
+      --radius-card: 16px;
+      --radius-btn: 12px;
+      --radius-input: 10px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --t-btn: 200ms;
+      --t-card: 220ms;
+      --t-modal: 240ms;
+      --t-theme: 250ms;
+      --t-focus: 150ms;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #09150F;
+      --color-surface: #10251B;
+      --color-surface-elevated: #153023;
+      --color-surface-glass: rgba(9, 21, 15, 0.88);
+      --color-text: #F5F2E9;
+      --color-text-muted: #B6C2B9;
+      --color-border: rgba(245, 240, 229, 0.14);
+      --color-border-strong: rgba(245, 240, 229, 0.28);
+      --color-error-bg: rgba(217, 76, 69, 0.18);
+      --color-success-bg: rgba(57, 132, 91, 0.2);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      text-align: right;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family:
+        'UKIJ Tuz',
+        'ALKATIP Basma',
+        'Uyghur Pashto',
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Tahoma,
+        sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      transition: background-color var(--t-theme) ease, color var(--t-theme) ease;
+    }
+
+    body {
+      width: 760px;
+      max-width: 100vw;
+      min-height: 560px;
+      height: 580px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      text-align: justify;
+      text-justify: inter-word;
+      text-indent: 1.75em;
+    }
+
+    .no-indent {
+      text-indent: 0;
+      text-align: right;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--color-surface-glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--color-text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--t-btn) var(--ease-out), color var(--t-btn) var(--ease-out), border-color var(--t-btn) var(--ease-out);
+    }
+
+    .nav-tab:hover {
+      color: var(--color-text);
+      background: var(--color-surface);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      color: var(--color-text);
+      background: var(--color-surface-elevated);
+      border-color: var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-group {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--color-text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--t-btn) var(--ease-out), color var(--t-btn) var(--ease-out);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--color-surface-elevated);
+      color: var(--color-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .app-main {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 18px;
+    }
+
+    .panel[hidden] {
+      display: none;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      padding-inline-end: 12px;
+      border-inline-end: 1px solid var(--color-border);
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .slide-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-inline-end: 2px;
+    }
+
+    .slide-item {
+      width: 100%;
+      text-align: right;
+      appearance: none;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-elevated);
+      color: var(--color-text);
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform var(--t-card) var(--ease-out), border-color var(--t-card) var(--ease-out), box-shadow var(--t-card) var(--ease-out);
+    }
+
+    .slide-item:hover {
+      transform: translateY(-1px);
+      border-color: var(--color-sage);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slide-item.active {
+      border-color: var(--color-accent);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slide-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .slide-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      min-height: 0;
+      padding-inline-end: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-btn);
+      padding: 7px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--t-btn) var(--ease-out), border-color var(--t-btn) var(--ease-out), transform var(--t-btn) var(--ease-out), color var(--t-btn) var(--ease-out);
+    }
+
+    .btn:focus-visible,
+    .input:focus-visible,
+    .select:focus-visible,
+    .textarea:focus-visible,
+    .nav-tab:focus-visible,
+    .theme-btn:focus-visible,
+    .slide-item:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(240, 120, 32, 0.26);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border-color: var(--color-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--color-surface-elevated);
+      border-color: var(--color-border-strong);
+    }
+
+    .btn-danger {
+      background: var(--color-error-bg);
+      color: var(--color-error);
+      border-color: rgba(217, 76, 69, 0.3);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--color-error);
+      color: #FFFFFF;
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--color-text);
+      background: var(--color-surface-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-input);
+      padding: 8px 11px;
+      transition: border-color var(--t-focus) ease-out, box-shadow var(--t-focus) ease-out;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--color-accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(240, 120, 32, 0.16);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 64px;
+      line-height: 1.65;
+    }
+
+    .preview-card {
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--t-card) var(--ease-out), color var(--t-card) var(--ease-out);
+    }
+
+    .preview-card[data-surface="forest"] {
+      background: #10251B;
+      color: #F5F2E9;
+      border-color: rgba(245, 240, 229, 0.16);
+    }
+
+    .preview-card[data-surface="cream"] {
+      background: #F5F0E5;
+      color: #17221A;
+      border-color: rgba(16, 37, 27, 0.14);
+    }
+
+    .preview-card[data-surface="sage"] {
+      background: #54734E;
+      color: #FCFAF4;
+      border-color: rgba(252, 250, 244, 0.2);
+    }
+
+    .preview-card[data-surface="dark"] {
+      background: #09150F;
+      color: #F5F2E9;
+      border-color: rgba(245, 240, 229, 0.18);
+    }
+
+    .preview-kicker {
+      font-size: 12px;
+      opacity: 0.78;
+    }
+
+    .preview-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .preview-subtitle {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.85;
+      text-indent: 0;
+      text-align: right;
+    }
+
+    .preview-body {
+      font-size: 13px;
+      line-height: 1.7;
+      opacity: 0.94;
+      margin: 4px 0 0 0;
+    }
+
+    .preview-bullets {
+      margin: 6px 0 0 0;
+      padding-inline-start: 18px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .preview-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      opacity: 0.72;
+      padding-top: 8px;
+      border-top: 1px solid currentColor;
+      border-top-color: rgba(128, 128, 128, 0.24);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .doc-card {
+      background: var(--color-surface-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .doc-heading {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .doc-subheading {
+      margin: 0 0 6px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--color-surface);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .check-row input[type="checkbox"] {
+      accent-color: var(--color-accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .swatch-btn {
+      appearance: none;
+      text-align: right;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-elevated);
+      border-radius: 14px;
+      padding: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform var(--t-card) var(--ease-out), border-color var(--t-card) var(--ease-out);
+    }
+
+    .swatch-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-accent);
+    }
+
+    .swatch-color {
+      height: 44px;
+      border-radius: 9px;
+      border: 1px solid var(--color-border);
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .swatch-hex {
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .code-block {
+      direction: ltr;
+      text-align: left;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 8px 0 0 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 21, 15, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--color-surface-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      inset-inline-start: 18px;
+      background: var(--color-primary);
+      color: #F5F2E9;
+      border: 1px solid rgba(245, 240, 229, 0.2);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.error {
+      background: var(--color-error);
+      color: #FFFFFF;
+    }
+
+    .toast.success {
+      background: var(--color-success);
+      color: #FFFFFF;
+    }
+
+    .empty-state {
+      padding: 24px 12px;
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        width: 100vw;
+        height: 100vh;
+      }
+
+      .studio-grid {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+
+      .sidebar {
+        border-inline-end: none;
+        border-bottom: 1px solid var(--color-border);
+        padding-inline-end: 0;
+        padding-bottom: 12px;
+        max-height: 190px;
+      }
+
+      .form-grid,
+      .stat-row,
+      .preview-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-title">ئۇيغۇر سىلايد مەركىزى</div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="ئاساسىي بۆلەكلەر">
+      <button id="tab-studio" class="nav-tab" role="tab" aria-selected="true" aria-controls="panel-studio" data-tab="studio" type="button">سىلايدلار</button>
+      <button id="tab-prd" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-prd" data-tab="prd" type="button">PRD</button>
+      <button id="tab-spec" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-spec" data-tab="spec" type="button">SPEC</button>
+      <button id="tab-style" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-style" data-tab="style" type="button">ئۇسلۇب</button>
+      <button id="tab-privacy" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-privacy" data-tab="privacy" type="button">ساقلاش</button>
+    </nav>
+
+    <div class="theme-group" role="group" aria-label="كۆرۈنۈش ھالىتى">
+      <button id="theme-light" class="theme-btn" data-theme-mode="light" aria-pressed="false" type="button">يورۇق</button>
+      <button id="theme-dark" class="theme-btn" data-theme-mode="dark" aria-pressed="false" type="button">قاراڭغۇ</button>
+      <button id="theme-system" class="theme-btn" data-theme-mode="system" aria-pressed="true" type="button">سىستېما</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section id="panel-studio" class="panel" role="tabpanel" aria-labelledby="tab-studio">
+      <div class="studio-grid">
+        <aside class="sidebar" aria-label="سىلايد تىزىملىكى">
+          <div class="sidebar-top">
+            <button id="btn-add-slide" class="btn btn-primary" type="button">+ يېڭى سىلايد قوشۇش</button>
+            <input id="slide-search" class="input" type="search" placeholder="سىلايد ئىزدەش..." aria-label="سىلايد ئىزدەش" />
+            <div class="sidebar-meta">
+              <span>سىلايد سانى</span>
+              <span id="slide-count" class="ltr">0</span>
+            </div>
+          </div>
+          <div id="slide-list" class="slide-list" role="listbox" aria-label="سىلايد تىزىملىكى"></div>
+        </aside>
+
+        <div class="workspace">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button id="btn-move-up" class="btn btn-secondary btn-icon" type="button" title="ئۈستىگە يۆتكەش" aria-label="ئۈستىگە يۆتكەش">↑</button>
+              <button id="btn-move-down" class="btn btn-secondary btn-icon" type="button" title="ئاستىغا يۆتكەش" aria-label="ئاستىغا يۆتكەش">↓</button>
+              <button id="btn-duplicate-slide" class="btn btn-secondary" type="button">كۆپەيتىش</button>
+              <button id="btn-delete-slide" class="btn btn-danger" type="button">ئۆچۈرۈش</button>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-save-now" class="btn btn-secondary" type="button">ساقلاش</button>
+              <button id="btn-export-html" class="btn btn-primary" type="button">HTML چىقىرىش</button>
+            </div>
+          </div>
+
+          <div id="preview-stage" class="preview-card" data-surface="forest" aria-label="جانلىق سىلايد كۆرۈنۈشى"></div>
+
+          <form id="slide-form" class="form-grid" autocomplete="off">
+            <div class="field">
+              <label class="field-label" for="field-title">سىلايد ماۋزۇسى</label>
+              <input id="field-title" class="input" type="text" maxlength="120" required />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="field-subtitle">قوشۇمچە ماۋزۇ</label>
+              <input id="field-subtitle" class="input" type="text" maxlength="140" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="field-layout">قېلىپ قۇرۇلمىسى</label>
+              <select id="field-layout" class="select">
+                <option value="hero">ماۋزۇ مۇقاۋىسى</option>
+                <option value="editorial">نەشرىيات مەزمۇنى</option>
+                <option value="split">قوش تۈۋرۈك سېلىشتۇرما</option>
+                <option value="bullets">مۇھىم نۇقتىلار تىزىملىكى</option>
+                <option value="quote">نەقىل ۋە كۆرسەتكۈچ</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="field-surface">سىلايد يۈز رەڭگى</label>
+              <select id="field-surface" class="select">
+                <option value="forest">ئورمان يېشىلى (#10251B)</option>
+                <option value="cream">قايماق رەڭ (#F5F0E5)</option>
+                <option value="sage">تەبىئىي يېشىل (#54734E)</option>
+                <option value="dark">چوڭقۇر يېشىل (#09150F)</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label class="field-label" for="field-body">ئاساسىي مەزمۇن (ئابزاس تەڭلەش قوللايدۇ)</label>
+              <textarea id="field-body" class="textarea" rows="3" maxlength="1200"></textarea>
+            </div>
+
+            <div class="field field-full">
+              <label class="field-label" for="field-bullets">مۇھىم نۇقتىلار (ھەر قۇردا بىر نۇقتا)</label>
+              <textarea id="field-bullets" class="textarea" rows="2" maxlength="800"></textarea>
+            </div>
+
+            <div class="field field-full">
+              <label class="field-label" for="field-notes">نۇتۇق ئىزاھاتى (پەقەت سۆزلىگۈچى ئۈچۈن)</label>
+              <textarea id="field-notes" class="textarea" rows="2" maxlength="600"></textarea>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-prd" class="panel" role="tabpanel" aria-labelledby="tab-prd" hidden>
+      <div class="doc-card">
+        <div class="toolbar">
+          <h2 class="doc-heading">مەھسۇلات تەلىپى ھۆججىتى (PRD)</h2>
+          <span id="prd-progress-text" class="field-label"></span>
+        </div>
+        <p>بۇ بۆلەك ئۇيغۇر سىلايد لايىھەلەش مەركىزىنىڭ يادرولۇق مەھسۇلات تەلەپلىرى، قوبۇل قىلىش ئۆلچەملىرى ۋە يەرلىك تۈر ئىزاھاتلىرىنى باشقۇرۇش ئۈچۈن تەييارلانغان.</p>
+        <div id="prd-checklist" class="checklist"></div>
+      </div>
+
+      <div id="prd-sections"></div>
+
+      <div class="doc-card">
+        <label class="doc-subheading" for="project-notes-input">تۈرگە ئائىت يەرلىك ئىزاھات</label>
+        <textarea id="project-notes-input" class="textarea" rows="3" placeholder="مەھسۇلات تەلىپىگە ئائىت قوشۇمچە ئىزاھاتىڭىزنى يېزىڭ..."></textarea>
+        <div class="toolbar" style="margin-top: 10px;">
+          <span class="field-label">ئىزاھاتلار پەقەت ئۆز ئۈسكۈنىڭىزدە ساقلىنىدۇ.</span>
+          <button id="btn-save-notes" class="btn btn-primary" type="button">ئىزاھاتنى ساقلاش</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-spec" class="panel" role="tabpanel" aria-labelledby="tab-spec" hidden>
+      <div id="spec-sections"></div>
+    </section>
+
+    <section id="panel-style" class="panel" role="tabpanel" aria-labelledby="tab-style" hidden>
+      <div class="doc-card">
+        <h2 class="doc-heading">رەڭ تاختىسى (HEX كۆچۈرۈش ئۈچۈن بېسىڭ)</h2>
+        <div id="style-swatches" class="swatch-grid"></div>
+      </div>
+
+      <div class="doc-card">
+        <h2 class="doc-heading">ئۇيغۇرچە يېزىق ۋە كۇنۇپكا ئۆلچىمى</h2>
+        <p>بۇ ئۈلگە ئابزاسى ئۇيغۇرچە يېزىقنىڭ ئوڭدىن سولغا يۆنىلىشى، ئىككى تەرەپكە تەڭلەش ھالىتى ۋە يېڭى ئابزاسنىڭ 1.75em ئىچىدىن باشلىنىش ئۆلچىمىنى كۆرسىتىپ بېرىدۇ. فونت تەرتىپىدە UKIJ Tuz ۋە ALKATIP Basma ئالدىنقى ئورۇندا تۇرىدۇ.</p>
+        <div class="toolbar-group" style="margin-top: 12px;">
+          <button id="btn-demo-primary" class="btn btn-primary" type="button">ئاساسىي كۇنۇپكا</button>
+          <button id="btn-demo-secondary" class="btn btn-secondary" type="button">قوشۇمچە كۇنۇپكا</button>
+          <button id="btn-demo-disabled" class="btn btn-secondary" type="button" disabled>چەكلەنگەن ھالەت</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-privacy" class="panel" role="tabpanel" aria-labelledby="tab-privacy" hidden>
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="stat-label">ساقلاش ماتورى</span>
+          <span id="storage-engine-value" class="stat-val ltr">chrome.storage.local</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ئىشلىتىلگەن سىغىم</span>
+          <span id="storage-size-value" class="stat-val ltr">0 KB</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">سىلايد سانى</span>
+          <span id="storage-slides-value" class="stat-val ltr">0</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <h2 class="doc-heading">يەرلىك مەخپىيەتلىك ۋە سانلىق مەلۇمات باشقۇرۇش</h2>
+        <p>بارلىق سىلايدلار، تېما تەڭشەكلىرى ۋە ئىزاھاتلار پەقەت ئۈسكۈنىڭىزنىڭ يەرلىك ساقلاش بوشلۇقىدا ساقلىنىدۇ. سىستېما ھېچقانداق سىرتقى مۇلازىمېتىرغا ئۇلانمايدۇ ۋە ئىشلەتكۈچى ئۇچۇرلىرىنى يىغمايدۇ.</p>
+        <div class="toolbar-group" style="margin-top: 12px;">
+          <button id="btn-privacy-export-json" class="btn btn-primary" type="button">JSON زاپاس چۈشۈرۈش</button>
+          <button id="btn-privacy-import-trigger" class="btn btn-secondary" type="button">JSON زاپاس يۈكلەش</button>
+          <button id="btn-privacy-reset-defaults" class="btn btn-secondary" type="button">ئۈلگە سىلايدلارنى ئەسلىگە كەلتۈرۈش</button>
+          <button id="btn-privacy-clear-all" class="btn btn-danger" type="button">بارلىق سانلىق مەلۇماتنى تازىلاش</button>
+          <input id="input-import-json" type="file" accept="application/json,.json" hidden />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="modal-box">
+      <h3 id="confirm-title" class="doc-heading" style="margin: 0;">جەزملەشتۈرۈش</h3>
+      <p id="confirm-message" class="no-indent" style="margin: 0;"></p>
+      <div class="modal-actions">
+        <button id="btn-confirm-cancel" class="btn btn-secondary" type="button">بىكار قىلىش</button>
+        <button id="btn-confirm-ok" class="btn btn-danger" type="button">جەزملەشتۈرۈش</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="popup.js" defer></script>
+</body>
+</html>
